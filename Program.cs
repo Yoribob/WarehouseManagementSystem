@@ -37,51 +37,43 @@ namespace WarehouseManagementSystem
             List<Product> all = productRepo.GetAll();
             for (int i = 0; i < all.Count; i++)
                 result += all[i].ToString() + "\n";
-            MessageBox.Show(result, "GetAll");
 
             result = "=== GetById(2) ===\n";
             Product found = productRepo.GetById(2);
             result += found.ToString();
-            MessageBox.Show(result, "GetById");
 
             result = "=== SearchByName(\"болт\") ===\n";
             List<Product> searched = productRepo.SearchByName("болт");
             for (int i = 0; i < searched.Count; i++)
                 result += searched[i].ToString() + "\n";
-            MessageBox.Show(result, "SearchByName");
 
             p2.Quantity = 50;
             productRepo.Update(p2);
             result = "=== Після Update Болтів (Quantity = 50) ===\n";
             result += productRepo.GetById(2).ToString();
-            MessageBox.Show(result, "Update");
 
             result = "=== Товари з малим залишком ===\n";
             List<Product> lowStock = productRepo.GetLowStock();
             for (int i = 0; i < lowStock.Count; i++)
                 result += lowStock[i].ToString() + "\n";
-            MessageBox.Show(result, "GetLowStock");
 
             productRepo.Delete(3);
             result = "=== Після Delete(3) - Шурупи видалено ===\n";
             List<Product> afterDelete = productRepo.GetAll();
             for (int i = 0; i < afterDelete.Count; i++)
                 result += afterDelete[i].ToString() + "\n";
-            MessageBox.Show(result, "Delete");
 
             result = "=== Всі постачальники ===\n";
             List<Supplier> suppliers = supplierRepo.GetAll();
             for (int i = 0; i < suppliers.Count; i++)
                 result += $"{suppliers[i].Name} - {suppliers[i].Phone}\n";
-            MessageBox.Show(result, "Suppliers");
 
             result = "=== Всі покупці ===\n";
             List<Customer> customers = customerRepo.GetAll();
             for (int i = 0; i < customers.Count; i++)
                 result += $"{customers[i].Name} - {customers[i].Phone}\n";
-            MessageBox.Show(result, "Customers");
 
-            //Application.Run(new Forms.MainForm());
+            Application.Run(new Forms.MainForm(productRepo, supplierRepo, customerRepo));
         }
     }
 }
