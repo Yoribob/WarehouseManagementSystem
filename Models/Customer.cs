@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace WarehouseManagementSystem.Models
 {
     public class Customer
@@ -6,6 +8,9 @@ namespace WarehouseManagementSystem.Models
         public string Name { get; set; }
         public string Phone { get; set; }
         public string Email { get; set; }
+
+        [JsonConstructor]
+        public Customer() { }
 
         public Customer(int id, string name, string phone, string email)
         {

@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace WarehouseManagementSystem.Models
 {
     public class Product
@@ -10,6 +12,9 @@ namespace WarehouseManagementSystem.Models
         public decimal Quantity { get; set; }
         public decimal MinQuantity { get; set; }
         public decimal Price { get; set; }
+
+        [JsonConstructor]
+        public Product() { }
 
         public Product(int id, string name, string sku, int categoryId,
                        string unit, decimal minQuantity, decimal price)
